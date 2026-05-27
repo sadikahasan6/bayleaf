@@ -6,12 +6,16 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.0",
     "@types/bun": "latest",
+    "concurrently": "^9.2.1",
     "tailwindcss": "^4.3.0"
   },
   "peerDependencies": {
     "typescript": "^5"
   },
-  "scripts": {
-    "dev": "bunx tailwindcss -i ./src/assets/dashboard/styles/input.css -o ./src/assets/dashboard/styles/styles.css --watch"
+"scripts": {
+    "dev:backend": "watchexec -e zig,html,css,js -i \".zig-cache/**\" -i \"zig-out/**\" --restart -- zig build run",
+    "dev:css": "bunx tailwindcss -i ./src/assets/dashboard/styles/input.css -o ./src/assets/dashboard/styles/styles.css --watch",
+    "dev:sync": "bunx browser-sync start --proxy \"http://127.0.0.1:10000\" --files \"./src/assets/dashboard/styles/styles.css, ./src/**/*.html\" --reload-delay 800 --no-open",
+    "dev": "concurrently -n \"ZIG,TW,SYNC\" -c \"magenta,cyan,green\" \"bun run dev:backend\" \"bun run dev:css\" \"bun run dev:sync\""
   }
 }
