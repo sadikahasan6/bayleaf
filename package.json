@@ -1,0 +1,17 @@
+{
+  "name": "bayleaf",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.0",
+    "@types/bun": "latest",
+    "tailwindcss": "^4.3.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "scripts": {
+    "dev": "bunx tailwindcss -i ./src/assets/dashboard/styles/input.css -o ./src/assets/dashboard/styles/styles.css --watch"
+  }
+}

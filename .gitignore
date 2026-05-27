@@ -2,9 +2,6 @@
 zig-out
 .zig-cache
 
-# This one is author's personal only
-assets/old
-
-# Stylers
+# Development packages
 node_modules
 bun.lock
