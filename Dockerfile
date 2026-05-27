@@ -2,12 +2,14 @@
 FROM kassany/alpine-ziglang:0.16.0 AS build
 WORKDIR /app
 COPY . .
-RUN zig build-exe src/main.zig -fstrip
+# This will compile using your build.zig
+RUN zig build
 
 # Run stage
 FROM alpine:3.19
 WORKDIR /app
-COPY --from=build /app/main .
+# Copy the built executable (adjust path based on your build.zig)
+COPY --from=build /app/zig-out/bin/* /app/
 ENV PORT=10000
 EXPOSE ${PORT}
-CMD ["./main"]
+CMD ["./app"]
