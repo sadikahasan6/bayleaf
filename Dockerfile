@@ -1,15 +1,16 @@
-# Build stage - using the alpine Zig 0.16.0 image
 FROM kassany/alpine-ziglang:0.16.0 AS build
 WORKDIR /app
 COPY . .
-# This will compile using your build.zig
 RUN zig build
+RUN echo "=== Build output ===" && ls -la /app/zig-out/bin/ || echo "No zig-out/bin"
+RUN echo "=== Root directory ===" && ls -la /app/
 
-# Run stage
 FROM alpine:3.19
 WORKDIR /app
-# Copy the built executable (adjust path based on your build.zig)
-COPY --from=build /app/zig-out/bin/* /app/
+# Try common locations
+COPY --from=build /app/zig-out/bin/* /app/ 2>/dev/null || true
+COPY --from=build /app/* /app/ 2>/dev/null || true
+RUN echo "=== Files in /app ===" && ls -la /app/
 ENV PORT=10000
 EXPOSE ${PORT}
-CMD ["./app"]
+CMD ["./main"] 
