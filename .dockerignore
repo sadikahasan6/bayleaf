@@ -1,0 +1,8 @@
+zig-cache
+zig-out
+.git
+node_modules
+dist
+build
+.cache
+*.log
