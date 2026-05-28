@@ -12,12 +12,13 @@ pub const assets = struct {
     pub const about = @embedFile("assets/about.html");
     pub const docs = @embedFile("assets/docs.html");
 
-    pub const hero_bg = @embedFile("assets/hero-bg.jpg");
+    pub const hero_bg = @embedFile("assets/images/hero-bg.jpg");
 
     // Dashboard assets
     pub const dashboard_styles =@embedFile("assets/dashboard/styles/styles.css");
     pub const dashboard_credentials_layout = @embedFile("assets/dashboard/credentials/layout.html");
     pub const auth_login = @embedFile("assets/dashboard/credentials/login/login.html");
+    pub const auth_signup = @embedFile("assets/dashboard/credentials/sign-up/signup.html");
 };
 
 pub fn route(req: *http.Server.Request, gpa: std.mem.Allocator) !void {
@@ -54,7 +55,7 @@ pub fn route(req: *http.Server.Request, gpa: std.mem.Allocator) !void {
     } //login credential with layouts
 
     else if (std.mem.eql(u8, target, "/auth/signup")) {
-        try handlers.sendWithLayout(req, gpa, assets.dashboard_credentials_layout, assets.auth_login);
+        try handlers.sendWithLayout(req, gpa, assets.dashboard_credentials_layout, assets.auth_signup);
     } //signup credential with layouts
 
 

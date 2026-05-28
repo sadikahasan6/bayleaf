@@ -4,6 +4,8 @@
   "type": "module",
   "private": true,
   "devDependencies": {
+    "@iconify/json": "^2.2.480",
+    "@iconify/tailwind4": "^1.2.3",
     "@tailwindcss/cli": "^4.3.0",
     "@types/bun": "latest",
     "concurrently": "^9.2.1",
@@ -16,7 +18,7 @@
   "scripts": {
     "dev:backend": "watchexec -e zig,html,css,js -i \".zig-cache/**\" -i \"zig-out/**\" --restart -- zig build run",
     "dev:css": "bunx tailwindcss -i ./src/assets/dashboard/styles/input.css -o ./src/assets/dashboard/styles/styles.css --watch",
-    "dev:sync": "bunx browser-sync start --proxy http://localhost:10000 --files \"src/**/*.html, src/**/*.css, src/**/*.js, zig-out/**\" --reload-delay 1500 --no-ui --no-notify",
+    "dev:sync": "bunx browser-sync start --proxy http://localhost:10000 --files \"zig-out/**\" --reload-delay 1500 --no-ui --no-notify",
     "dev": "concurrently -n \"ZIG,TW,SYNC\" -c \"magenta,cyan,green\" \"bun run dev:backend\" \"bun run dev:css\" \"bun run dev:sync\""
   }
 }
