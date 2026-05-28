@@ -5,7 +5,7 @@ const builtin = @import("builtin");
 
 extern "kernel32" fn SetConsoleOutputCP(wCodePageID: u32) callconv(.winapi) u32;
 
-pub const HOST = "127.0.0.1";
+pub const HOST = "0.0.0.0";
 pub const PORT = 10000;
 
 pub fn main(init: std.process.Init) !void {
