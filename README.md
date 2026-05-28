@@ -12,7 +12,7 @@ BayLeaf delivers a streamlined approach to business management, combining enterp
 
 ![hero](./assets/Screenshot_20260508_215249.png)
 
-> Prerequisites: [Zig (v0.16)](https://ziglang.org/) installed on your system
+> Prerequisites: [Zig (v0.16)](https://ziglang.org/) installed on your system. [Bun](https://bun.com/) for dev
 
 ### Installation
 
@@ -29,6 +29,19 @@ zig build -Doptimize=ReleaseSmall
 
 # Visit 127.0.0.1:10000 from web browser.
 ```
+
+### Development
+
+```bash
+# To install bun packages
+bun install
+
+# start dev server
+bun dev
+
+```
+> [!CAUTION]
+> Don't forget to stop any docker instances before running bun dev.
 
 
 ## License
