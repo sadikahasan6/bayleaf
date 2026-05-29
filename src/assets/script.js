@@ -5,7 +5,34 @@ document.querySelectorAll('.nav-header .links a').forEach(link => {
     } else {
         link.classList.remove('active');
     }
-}); // <-- Added missing semicolon here just for cleanliness
+});
+
+// Burger menu toggle functionality
+const burgerBtn = document.getElementById('navBurgerBtn');
+const navLinks = document.querySelector('u.links');
+
+if (burgerBtn && navLinks) {
+    burgerBtn.addEventListener('click', () => {
+        burgerBtn.classList.toggle('active');
+        navLinks.classList.toggle('active');
+    });
+
+    // Close menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            burgerBtn.classList.remove('active');
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!burgerBtn.contains(e.target) && !navLinks.contains(e.target) && navLinks.classList.contains('active')) {
+            burgerBtn.classList.remove('active');
+            navLinks.classList.remove('active');
+        }
+    });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     const links = document.querySelectorAll('.sidebar-link');
